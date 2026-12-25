@@ -47,3 +47,65 @@ print(df.isna().sum())
 print("\nShape after cleaning:")
 print(df.shape)
 
+
+# Select rows and columns using loc
+print("\nSelection using loc:")
+print(df.loc[0:4, ["species", "body_mass_g"]])
+
+# Select rows and columns using iloc
+print("\nSelection using iloc:")
+print(df.iloc[0:5, 0:3])
+
+# Filter penguins using two conditions
+filtered = df[(df["body_mass_g"] > 4000) &
+              (df["flipper_length_mm"] > 200)]
+
+print("\nHeavy penguins with long flippers:")
+print(filtered.head())
+print("Number of matching penguins:", len(filtered))
+
+# Create a new column for body mass in kilograms
+df["body_mass_kg"] = df["body_mass_g"] / 1000
+
+print("\nBody mass in kilograms:")
+print(df[["species", "body_mass_g", "body_mass_kg"]].head())
+
+# Sort penguins by body mass
+print("\nTop 5 heaviest penguins:")
+print(df.sort_values(by="body_mass_g", ascending=False).head(5))
+
+# Calculate mean and count for each species
+print("\nBody mass statistics by species:")
+print(df.groupby("species")["body_mass_g"].agg(["mean", "count"]))
+
+
+# Select rows and columns using loc
+print("\nSelection using loc:")
+print(df.loc[0:4, ["species", "body_mass_g"]])
+
+# Select rows and columns using iloc
+print("\nSelection using iloc:")
+print(df.iloc[0:5, 0:3])
+
+# Filter using two conditions
+filtered = df[(df["body_mass_g"] > 4000) &
+              (df["flipper_length_mm"] > 200)]
+
+print("\nHeavy penguins with long flippers:")
+print(filtered.head())
+print("Number of matching penguins:", len(filtered))
+
+# Convert body mass from grams to kilograms
+df["body_mass_kg"] = df["body_mass_g"] / 1000
+
+print("\nBody mass in kilograms:")
+print(df[["species", "body_mass_g", "body_mass_kg"]].head())
+
+# Sort by body mass
+print("\nTop 5 heaviest penguins:")
+print(df.sort_values(by="body_mass_g", ascending=False).head(5))
+
+# Group by species and calculate mean and count
+print("\nBody mass statistics by species:")
+print(df.groupby("species")["body_mass_g"].agg(["mean", "count"]))
+
