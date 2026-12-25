@@ -61,3 +61,7 @@ The average body mass of the penguins was approximately 4201.75 grams. Gentoo pe
 ## Conclusion
 
 This project demonstrates how Pandas and NumPy can be used to clean, analyze, and understand real-world data, while Git and GitHub help track and manage project development.
+## Results
+
+The grouped summary table shows the mean and maximum body mass for each penguin species and is saved in results/summary.csv.
+The body_mass_zscore column shows how far each penguin's body mass is from the overall mean in standard deviation units.
