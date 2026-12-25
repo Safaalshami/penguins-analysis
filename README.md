@@ -57,3 +57,7 @@ python analysis.py
 ## Findings
 
 The average body mass of the penguins was approximately 4201.75 grams. Gentoo penguins had the highest average body mass of 5076.02 grams compared with the other two species. The heaviest penguin weighed 6300 grams, and 137 penguins weighed more than 4000 grams and had flippers longer than 200 mm. One limitation is that the dataset includes only three penguin species from three islands, so the results may not represent all penguins.
+
+## Conclusion
+
+This project demonstrates how Pandas and NumPy can be used to clean, analyze, and understand real-world data, while Git and GitHub help track and manage project development.
