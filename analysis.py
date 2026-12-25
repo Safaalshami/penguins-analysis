@@ -119,3 +119,15 @@ print(normalized[:10])
 print("\nStandard deviation comparison:")
 print("Pandas std:", df["body_mass_g"].std())
 print("NumPy std:", np.std(x))
+
+# 10. Grouped Summary Table
+
+summary = df.groupby("species")["body_mass_g"].agg(["mean", "max"])
+
+print("\nGrouped Summary Table:")
+print(summary)
+
+# Save the summary table to a CSV file
+summary.to_csv("results/summary.csv")
+
+print("\nSummary saved to results/summary.csv")
