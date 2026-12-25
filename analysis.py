@@ -131,3 +131,12 @@ print(summary)
 summary.to_csv("results/summary.csv")
 
 print("\nSummary saved to results/summary.csv")
+
+# 11. Calculate Z-score using NumPy
+
+x = df["body_mass_g"].to_numpy()
+
+df["body_mass_zscore"] = (x - x.mean()) / x.std()
+
+print("\nFirst five body mass Z-scores:")
+print(df["body_mass_zscore"].head())
