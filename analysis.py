@@ -86,3 +86,36 @@ print(df.sort_values(by="body_mass_g", ascending=False).head(5))
 
 print("\nBody mass statistics by species:")
 print(df.groupby("species")["body_mass_g"].agg(["mean", "count"]))
+
+# 9. NumPy Analysis
+
+# Convert body mass column to a NumPy array
+x = df["body_mass_g"].to_numpy()
+
+print("\nNumPy Analysis:")
+
+# Calculate numerical statistics
+print("Mean body mass:", np.mean(x))
+print("Standard deviation:", np.std(x))
+print("Maximum body mass:", np.max(x))
+print("Index of maximum body mass:", np.argmax(x))
+
+# Label penguins according to their body mass
+labels = np.where(x > 4000, "Heavy", "Not Heavy")
+
+print("\nFirst 10 weight labels:")
+print(labels[:10])
+
+# Normalize body mass using broadcasting
+normalized = (x - x.mean()) / x.std()
+
+print("\nFirst 10 normalized values:")
+print(normalized[:10])
+
+# Pandas std() uses ddof=1 (sample standard deviation).
+# NumPy std() uses ddof=0 (population standard deviation).
+# Therefore, Pandas gives a slightly higher standard deviation.
+
+print("\nStandard deviation comparison:")
+print("Pandas std:", df["body_mass_g"].std())
+print("NumPy std:", np.std(x))
